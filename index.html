@@ -378,6 +378,20 @@ details p{padding:0 0 24px;color:var(--stone);max-width:62ch}
 }
 .hero-copy{text-shadow:0 1px 18px rgba(0,0,0,.45)}
 
+
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand-sub{font-size:15px;letter-spacing:.06em;color:var(--honey);margin-top:4px}
+.subtitle{font:400 clamp(30px,4vw,60px)/1 var(--display);color:var(--honey);margin-top:18px;letter-spacing:.02em}
+.hero h1{margin-bottom:0}
+.pause-h{font-size:clamp(40px,5vw,72px)}
+.pause{margin-top:22px;display:grid;gap:14px;max-width:60ch}
+.pause p{font-size:clamp(17px,1.35vw,19px);line-height:1.7;color:rgba(235,230,219,.88)}
+.pause .pause-end{font:400 clamp(22px,2vw,28px)/1.35 var(--display);color:var(--fog)}
+.hosts-photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.hosts-photo img{width:100%;height:100%;object-fit:cover}
+.hosts-sign{margin-top:22px;font:400 24px/1.3 var(--display);color:var(--honey)}
+.hosts-grid{align-items:start}
+@media(max-width:860px){.hosts-photo{aspect-ratio:16/11}}
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(8,14,12,.96);display:none;place-items:center}
 .lb.open{display:grid}
@@ -393,7 +407,7 @@ details p{padding:0 0 24px;color:var(--stone);max-width:62ch}
 .reveal.in{opacity:1;transform:none}
 .hero h1 span{animation:rise 1.2s cubic-bezier(.16,1,.3,1) both}
 .hero h1 span+span{animation-delay:.1s}
-.tagline,.hero-row{animation:fade 1s .5s ease both}
+.subtitle,.tagline,.hero-row{animation:fade 1s .5s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(60%)}}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}}
 html{scroll-behavior:smooth}
@@ -407,7 +421,7 @@ html{scroll-behavior:smooth}
 <body>
 
 <nav class="nav" id="nav" aria-label="Головне меню">
-  <a href="#top" class="brand">Intermezzo</a>
+  <a href="#top" class="brand">Intermezzo<span class="brand-sub">Трохи раю</span></a>
   <ul>
     <li><a href="#territory">Територія</a></li>
     <li><a href="#winter">Зима</a></li>
@@ -427,7 +441,8 @@ html{scroll-behavior:smooth}
   <div class="hero-media" id="heroMedia"><img src="img/svitanok.webp" data-winter="svitanok" alt="Світанок над долиною Дземброні, туман між горами" fetchpriority="high"></div>
   <div class="hero-copy wrap">
     <h1 aria-label="Intermezzo"><span>Inter</span><span>mezzo</span></h1>
-    <p class="tagline">Трохи раю. Там, де гори починаються за порогом, а час нарешті сповільнюється.</p>
+    <p class="subtitle">Трохи раю</p>
+    <p class="tagline">Там, де гори починаються за порогом, а час нарешті сповільнюється.</p>
     <div class="hero-row">
       <div>
         <p class="hero-sub">Приватний котедж зі зрубу для 8 гостей у Дземброні. Басейн 5×10 м з підігрівом і підсвіткою, сауна на дровах, чан і тиша Чорногори.</p>
@@ -450,8 +465,15 @@ html{scroll-behavior:smooth}
 <section class="intro wrap">
   <div class="intro-grid">
     <div class="reveal">
-      <p class="big">Intermezzo — це пауза між діями. Місце, де можна вийти з рутини, шуму й поспіху, побути в моменті, а не думками деінде, і повернутися до свого життя відновленими.</p>
-      <p class="lead" style="margin-top:28px">Садиба розташована в Дземброні, приблизно за 15 км від основної траси. Поруч ліс, річка Дземброня і тиша. Тут зустрічають світанки, підкорюють вершини або просто нікуди не поспішають — і мають усе необхідне для комфортного відпочинку.</p>
+      <h2 class="pause-h">Дозвольте собі паузу</h2>
+      <div class="pause">
+        <p>Іноді так хочеться хоча б на кілька днів відкласти всі справи, забути про поспіх, відключитися від щоденної метушні й просто побути тут і зараз.</p>
+        <p>Відчути тишу гір, вдихнути свіже повітря, побачити, як сходить сонце над Чорногорою, випити ранкову каву без поспіху.</p>
+        <p>Садиба «Intermezzo. Трохи раю» задумана як приватний простір для відпочинку в Дземброні, де можна змінити звичний ритм життя, побути з близькими, насолодитися природою або просто побути наодинці із собою.</p>
+        <p>Тут не потрібно нічого встигати. Можна гуляти горами, плавати в басейні, відпочивати в сауні чи чані, збиратися вечорами біля каміна або просто насолоджуватися моментом.</p>
+        <p class="pause-end">Нехай ця пауза стане часом для себе. Щоб відновитися, відчути повноту життя і з новими силами повернутися до нього.</p>
+      </div>
+      <p class="small muted" style="margin-top:26px">Дземброня, присілок Горби · приблизно 15 км від основної траси · поруч ліс і річка Дземброня</p>
     </div>
     <ul class="perks reveal">
       <li><b>Автономне електропостачання</b><span>Сонячні панелі й резервне живлення</span></li>
@@ -507,7 +529,7 @@ html{scroll-behavior:smooth}
     <div class="winter-text reveal">
       <h2>Зима тут інша</h2>
       <p class="lead" style="margin-top:22px">Дземброню засипає снігом, ялинки стоять білі, а в будинку пахне деревом і каміном. Басейн узимку не обігрівається, зате працюють сауна на дровах і гарячий чан.</p>
-      <p class="lead" style="margin-top:16px">Після сауни чи чану гості струшують на себе сніг з ялинок або просто падають у замет — а потім знову в тепло.</p>
+      <p class="lead" style="margin-top:16px">Після сауни чи чану можна пірнути в басейн або в ємність з холодною водою, струсити на себе сніг з ялинок чи просто впасти в замет — а потім знову в тепло.</p>
       <a href="#price" class="btn" style="margin-top:28px">Порахувати зимовий відпочинок</a>
     </div>
     <div class="winter-photos">
@@ -612,7 +634,7 @@ html{scroll-behavior:smooth}
           <span class="lbl">Скільки вас</span>
           <div class="extras">
             <div class="step"><span class="n">Дорослі<small>і діти від 7 років</small></span><div class="ctl"><button type="button" data-g="adults" data-d="-1" aria-label="Менше дорослих">−</button><output id="g-adults">4</output><button type="button" data-g="adults" data-d="1" aria-label="Більше дорослих">+</button></div></div>
-            <div class="step"><span class="n">Діти до 7 років<small>безкоштовно без окремого місця</small></span><div class="ctl"><button type="button" data-g="kids" data-d="-1" aria-label="Менше дітей">−</button><output id="g-kids">0</output><button type="button" data-g="kids" data-d="1" aria-label="Більше дітей">+</button></div></div>
+            <div class="step"><span class="n">Діти до 7 років<small>безкоштовно без додаткового місця</small></span><div class="ctl"><button type="button" data-g="kids" data-d="-1" aria-label="Менше дітей">−</button><output id="g-kids">0</output><button type="button" data-g="kids" data-d="1" aria-label="Більше дітей">+</button></div></div>
           </div>
         </div>
 
@@ -686,7 +708,7 @@ html{scroll-behavior:smooth}
         <h3 style="margin-top:28px">Умови</h3>
         <ul class="ticks">
           <li>Заїзд після 14:00, виїзд до 12:00</li>
-          <li>Діти до 7 років — безкоштовно без окремого місця</li>
+          <li>Діти до 7 років — безкоштовно без додаткового місця</li>
           <li>Додаткове місце — 700 грн, за попередньою домовленістю</li>
           <li>З домашніми тваринами — за попереднім запитом</li>
           <li>Знижки на тривале проживання — за домовленістю</li>
@@ -721,11 +743,16 @@ html{scroll-behavior:smooth}
 <!-- HOSTS -->
 <section class="hosts" id="hosts">
   <div class="wrap hosts-grid">
-    <div class="hosts-ph reveal" id="hostsPhoto"><div><span class="draft">Чернетка</span><p style="margin-top:12px">Тут буде фото господарів</p></div></div>
+    <div class="hosts-photo reveal"><img src="img/zyma-budynok.webp" alt="Будинок Intermezzo взимку" loading="lazy" decoding="async"></div>
     <div class="reveal">
-      <span class="draft">Чернетка — текст від господарів</span>
-      <blockquote id="hostsQuote">«Тут буде кілька слів від господарів: як збудували цей дім і чим раді гостям».</blockquote>
-      <p class="muted" id="hostsName">Імена господарів</p>
+      <h2>Усе почалося з мрії</h2>
+      <div class="pause" style="margin-top:24px">
+        <p>Майже десять років тому ми вперше потрапили в Дземброню. І відтоді залишили тут частинку свого серця.</p>
+        <p>Ми залюбилися в ці краєвиди, у тишу, яка насправді сповнена звуків: шуму вітру, лісу й річки, щебетання птахів. У особливий ритм цього місця, де нікуди не потрібно поспішати, а день можна прожити так, як хочеться саме тобі.</p>
+        <p>Ми поверталися сюди знову і знову, щоразу відкриваючи для себе щось нове. У різні пори року Дземброня пахне по-різному, має свої барви, звуки й настрій.</p>
+        <p>Навіть у найнапруженіші робочі будні думками я часто поверталася сюди: уявляла гори, слухала подумки шум дощу, згадувала це повітря. А коли ми знову їхали до Дземброні, я завжди відчиняла вікно автомобіля, щоб вдихнути його на повні груди.</p>
+      </div>
+      <p class="hosts-sign">Олександр та Іванна, господарі Intermezzo</p>
       <button type="button" class="btn ghost" data-open="contact" style="margin-top:24px">Написати господарям</button>
     </div>
   </div>
@@ -743,7 +770,7 @@ html{scroll-behavior:smooth}
           <li><div><b>За 5–10 днів до приїзду</b><span>Надішліть заяву на перебування в прикордонній смузі з туристичною метою на email Чернівецького прикордонного загону. Зразок підкажуть господарі.</span></div></li>
           <li><div><b>Роздрукуйте копію</b><span>Візьміть її з собою на випадок перевірки.</span></div></li>
         </ol>
-        <a class="btn ghost" id="formLink" href="#" hidden style="margin-top:22px">Відкрити зразок заяви</a>
+        <a class="btn ghost" id="formLink" href="#" hidden style="margin-top:22px">Зразок заяви на karpaty.info</a>
       </div>
       <div class="reveal">
         <ol class="steps">
@@ -833,7 +860,7 @@ const CONFIG = {
   viber: '+380508144498',
   heroVideo: '',           // 'video/hero.mp4' — AI-відео на першому екрані
   urgency: '',             // напр. 'Новий рік: залишилось 2 вільні номери' — порожньо = сховано
-  borderFormUrl: '',       // посилання на зразок заяви для прикордонної зони
+  borderFormUrl: 'https://www.karpaty.info/ua/uk/if/vh/dzembronya/houses/intermezzo/',       // посилання на зразок заяви для прикордонної зони
   googleReviewsUrl: 'https://maps.google.com/?cid=14927702020516053199',
   rating: {score: '5,0', count: 18},
   reviews: [
@@ -948,7 +975,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.g
     pool:   { n: 'Басейн', t: 'Басейн з підігрівом', d: 'Відкритий басейн 5×10 м з підігрівом і підсвіткою. Увечері вода світиться, а над головою — зорі. Взимку не обігрівається.', img: 'basejn-nich-2', tag: 'Входить у вартість', x: 40, y: 68 },
     cold:   { n: 'Холодна купіль', t: 'Ємність з холодною водою', d: 'Для занурення після чану чи сауни. Взимку гості ще й струшують на себе сніг з ялинок.', img: 'basejn-nich', tag: 'Входить у вартість', x: 7, y: 70 },
     chan:   { n: 'Чан', t: 'Гуцульський чан', d: 'Великий чавунний чан на 6 осіб просто неба, з видом на гори. Рушники й халати надаються.', img: 'chan', tag: '2500 грн за 2 години', paid: 1, x: 73, y: 64 },
-    swing:  { n: 'Гойдалка', t: 'Гойдалка з видом', d: 'Місце для ранкової кави: перед вами вся долина і хребти Чорногори.', img: 'gojdalka', tag: 'Входить у вартість', x: 69, y: 57 },
+    swing:  { n: 'Гойдалка', t: 'Гойдалка з видом', d: 'Місце для ранкової кави: перед вами вся долина і хребти Чорногори.', img: 'gojdalka', tag: 'Входить у вартість' },
     gazebo: { n: 'Альтанка', t: 'Альтанка з мангалом', d: 'Дерев\'яна альтанка серед ялин, мангал, переносний мангал і сковорода-диск. В\'язка дров уже в ціні.', img: 'altanka', tag: 'Входить у вартість', x: 91, y: 58 },
     hills:  { n: 'Гори', t: 'Вид на Чорногору', d: 'Стежки на Піп Іван, Смотрич, Вухатий Камінь і Менчул починаються зовсім поруч.', img: 'terasa-svitanok', tag: 'Поруч', x: 41, y: 27 },
     terrace:{ n: 'Тераса', t: 'Простора тераса', d: 'На рівні вітальні й кухні: шезлонги, стіл і вид на басейн та гори.', img: 'terasa', tag: 'Входить у вартість' },
