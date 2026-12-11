@@ -416,6 +416,56 @@ html{scroll-behavior:smooth}
   .reveal{opacity:1;transform:none}
   .hero-media img{transform:none}
 }
+
+/* ===== v4 fixes ===== */
+html,body{max-width:100%;overflow-x:clip}
+.nav,.nav.solid{background:rgba(15,28,24,.96);padding:10px var(--pad);box-shadow:0 1px 0 var(--line)}
+.brand-sub{display:none}
+section[id],footer[id]{scroll-margin-top:72px}
+.nav ul a{font-size:14px;padding:8px 10px}
+@media(max-width:1180px){.nav ul{display:none}}
+.burger{width:46px;height:46px;border-radius:50%;background:rgba(235,230,219,.12);display:grid;place-content:center;gap:5px;flex:none}
+.burger i{display:block;width:20px;height:2px;background:var(--fog);border-radius:2px}
+.menu{position:fixed;inset:0;z-index:95;background:rgba(5,10,8,.7);opacity:0;pointer-events:none;transition:opacity .3s}
+.menu.open{opacity:1;pointer-events:auto}
+.menu-in{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--night);padding:80px 28px 28px;overflow-y:auto;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.menu.open .menu-in{transform:none}
+.menu-t{font:400 20px var(--display);color:var(--honey)}
+.menu-list{list-style:none;counter-reset:m;margin-top:10px}
+.menu-list a{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 24px/1.2 var(--display)}
+.menu-list a::before{counter-increment:m;content:counter(m,decimal-leading-zero);font:600 13px var(--body);color:var(--honey);min-width:22px}
+.menu-x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;background:rgba(235,230,219,.1);font-size:18px}
+.menu-cta{display:grid;gap:10px;margin-top:24px}
+/* hero */
+.hero{height:auto;min-height:100svh;padding-top:90px}
+.hero h1{font-size:clamp(52px,min(14vw,19vh),220px)}
+.hero-copy{text-shadow:none;padding-bottom:clamp(100px,9vh,120px)}
+.hero::after{background:linear-gradient(180deg,rgba(15,28,24,.55) 0%,rgba(15,28,24,.15) 22%,rgba(15,28,24,.7) 50%,rgba(15,28,24,.9) 75%,var(--night) 100%)}
+.subtitle{color:#f3c987;font-size:clamp(28px,3.4vw,50px);margin-top:14px}
+.tagline{margin-top:14px}
+/* grids: no overflow, aligned tops */
+.calc-in>*,.extras>*,.wrap>*,.calc>*,.ter-grid>*,.terms>*,.winter-grid>*,.hosts-grid>*,.road-grid>*,.intro-grid>*,.calm-grid>*,.rooms>*{min-width:0}
+.intro-grid,.calm-grid,.winter-grid,.hosts-grid,.road-grid{align-items:start}
+.terms{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+/* winter / reviews */
+.winter,.reviews{position:relative;overflow:hidden}
+.reviews{z-index:1;background:var(--night);padding-top:clamp(60px,8vw,110px)}
+@media(max-width:1100px){
+  .winter-grid{grid-template-columns:1fr}
+  .winter-photos{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .winter-photos .w-a{grid-row:auto;grid-column:1/-1;aspect-ratio:16/11}
+  .winter-photos img{height:auto;aspect-ratio:3/4}
+}
+/* sizes */
+.peak{align-items:center}
+.peak h3{font-size:clamp(22px,2.1vw,30px)}
+.peak b{font-size:clamp(20px,1.9vw,26px)}
+.hosts h2,.pause-h{font-size:clamp(30px,3.4vw,48px);line-height:1.08}
+@media(max-width:860px){
+  .intro{padding-top:70px}
+  .hero-copy{padding-bottom:96px}
+  .facts{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -432,6 +482,7 @@ html{scroll-behavior:smooth}
   <div class="nav-r">
     <div class="season" id="season" hidden><button aria-pressed="true" data-s="summer">Літо</button><button aria-pressed="false" data-s="winter">Зима</button></div>
     <a href="#price" class="btn">Порахувати ціну</a>
+    <button type="button" class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
 </nav>
 
@@ -705,7 +756,9 @@ html{scroll-behavior:smooth}
           <dt>Додаткові дрова</dt><dd>за запитом</dd>
           <dt>Трансфер</dt><dd>за домовленістю</dd>
         </dl>
-        <h3 style="margin-top:28px">Умови</h3>
+      </div>
+      <div class="reveal">
+        <h3>Умови</h3>
         <ul class="ticks">
           <li>Заїзд після 14:00, виїзд до 12:00</li>
           <li>Діти до 7 років — безкоштовно без додаткового місця</li>
@@ -790,7 +843,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <!-- FAQ -->
-<section class="faq">
+<section class="faq" id="faq">
   <div class="wrap">
     <h2 class="reveal">Часті питання</h2>
     <div class="faq-list">
@@ -830,6 +883,31 @@ html{scroll-behavior:smooth}
   <button type="button" data-open="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>Написати</button>
   <a href="tel:+380508144498"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Подзвонити</a>
 </nav>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu-in" aria-label="Зміст сайту">
+    <button type="button" class="menu-x" id="menuX" aria-label="Закрити меню">✕</button>
+    <p class="menu-t">Intermezzo · Трохи раю</p>
+    <ol class="menu-list">
+      <li><a href="#top">Головна</a></li>
+      <li><a href="#territory">Територія</a></li>
+      <li><a href="#winter">Зима</a></li>
+      <li><a href="#reviews">Відгуки гостей</a></li>
+      <li><a href="#house">Будинок і номери</a></li>
+      <li><a href="#calm">Автономність і безпека</a></li>
+      <li><a href="#price">Ціни та калькулятор</a></li>
+      <li><a href="#around">Що поруч</a></li>
+      <li><a href="#hosts">Господарі</a></li>
+      <li><a href="#road">Як доїхати</a></li>
+      <li><a href="#faq">Часті питання</a></li>
+      <li><a href="#contacts">Контакти</a></li>
+    </ol>
+    <div class="menu-cta">
+      <a class="btn" href="tel:+380508144498">Подзвонити</a>
+      <button type="button" class="btn ghost" data-open="contact">Написати в месенджер</button>
+    </div>
+  </nav>
+</div>
 
 <div class="sheet" id="contactSheet" role="dialog" aria-modal="true" aria-labelledby="csTitle">
   <div class="sheet-in">
@@ -1210,6 +1288,16 @@ if (CONFIG.borderFormUrl) { const f = $('#formLink'); f.href = CONFIG.borderForm
   const m = today.getMonth(); if (m === 11 || m <= 2) set('winter');
 })();
 
+
+/* ---------- side menu ---------- */
+(() => {
+  const menu = document.getElementById('menu'), burger = document.getElementById('burger');
+  const setMenu = o => { menu.classList.toggle('open', o); menu.setAttribute('aria-hidden', !o); burger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; if (o) document.getElementById('menuX').focus(); };
+  burger.onclick = () => setMenu(!menu.classList.contains('open'));
+  document.getElementById('menuX').onclick = () => setMenu(false);
+  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('a') || e.target.closest('[data-open]')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+})();
 render(); drawSend();
 </script>
 </body>
