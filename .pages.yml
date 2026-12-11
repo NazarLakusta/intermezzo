@@ -1,0 +1,174 @@
+media:
+  input: img
+  output: img
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: site
+    label: "Сайт Intermezzo"
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: banner
+        label: "Плашка над калькулятором (напр. «Новий рік: залишилось 2 номери»). Порожньо — не показується"
+        type: string
+
+      - name: contacts
+        label: "Контакти"
+        type: object
+        fields:
+          - { name: phone, label: "Телефон для дзвінка (формат +380...)", type: string, required: true }
+          - { name: phone_display, label: "Телефон, як показувати на сайті", type: string }
+          - { name: telegram, label: "Telegram (нік без @, порожньо — кнопку сховано)", type: string }
+          - { name: whatsapp, label: "WhatsApp (номер без +, порожньо — сховано)", type: string }
+          - { name: viber, label: "Viber (формат +380...)", type: string }
+          - { name: google_reviews_url, label: "Посилання на відгуки Google", type: string }
+          - { name: tour_3d_url, label: "Посилання на 3D-тур", type: string }
+          - { name: border_form_url, label: "Посилання на зразок заяви (прикордонна зона)", type: string }
+
+      - name: hero
+        label: "Перший екран"
+        type: object
+        fields:
+          - { name: subtitle, label: "Підзаголовок під назвою", type: string }
+          - { name: tagline, label: "Гасло", type: text }
+          - { name: description, label: "Короткий опис", type: text }
+          - { name: image, label: "Фото на весь екран", type: image }
+          - { name: video, label: "Відео (шлях до mp4, необов'язково)", type: string }
+
+      - name: intro
+        label: "Блок «Дозвольте собі паузу»"
+        type: object
+        fields:
+          - { name: title, label: "Заголовок", type: string }
+          - { name: paragraphs, label: "Абзаци", type: text, list: true }
+          - { name: ending, label: "Фінальна фраза (великим шрифтом)", type: text }
+          - { name: location, label: "Рядок про розташування", type: string }
+
+      - name: day
+        label: "«Один день тут» (слайди)"
+        type: object
+        list: true
+        fields:
+          - { name: time, label: "Час", type: string }
+          - { name: title, label: "Заголовок", type: string }
+          - { name: text, label: "Текст", type: text }
+          - { name: image, label: "Фото", type: image }
+
+      - name: territory
+        label: "Територія (кнопки й точки на фото)"
+        type: object
+        list: true
+        fields:
+          - { name: button, label: "Назва на кнопці", type: string }
+          - { name: title, label: "Заголовок картки", type: string }
+          - { name: text, label: "Опис", type: text }
+          - { name: image, label: "Фото", type: image }
+          - { name: price_note, label: "Ціна / «Входить у вартість»", type: string }
+          - { name: paid, label: "Платна послуга", type: boolean }
+          - { name: on_photo, label: "Показувати точку на великому фото", type: boolean }
+          - { name: x, label: "Точка: відступ зліва, %", type: number }
+          - { name: y, label: "Точка: відступ зверху, %", type: number }
+
+      - name: winter
+        label: "Блок «Зима»"
+        type: object
+        fields:
+          - { name: title, label: "Заголовок", type: string }
+          - { name: paragraphs, label: "Абзаци", type: text, list: true }
+          - { name: photos, label: "Фото (3 шт.: велике, два малих)", type: image, list: { min: 1, max: 3 } }
+
+      - name: reviews
+        label: "Відгуки"
+        type: object
+        fields:
+          - { name: rating, label: "Рейтинг у Google (напр. 5,0)", type: string }
+          - { name: count, label: "Кількість відгуків у Google", type: number }
+          - name: items
+            label: "Відгуки на сайті"
+            type: object
+            list: true
+            fields:
+              - { name: text, label: "Текст відгуку", type: text }
+              - { name: name, label: "Ім'я (напр. Олена К.)", type: string }
+              - { name: when, label: "Коли (напр. зима 2026)", type: string }
+
+      - name: rooms
+        label: "Будинок і номери"
+        type: object
+        list: true
+        fields:
+          - name: floor
+            label: "Поверх"
+            type: select
+            options:
+              values:
+                - { value: "0", label: "Цоколь" }
+                - { value: "1", label: "1 поверх" }
+                - { value: "2", label: "2 поверх" }
+          - { name: title, label: "Назва", type: string }
+          - { name: capacity, label: "Місткість / коротко", type: string }
+          - { name: features, label: "Що є (пункти)", type: string, list: true }
+          - { name: photos, label: "Фото (можна кілька)", type: image, list: true }
+      - { name: rooms_note, label: "Примітка під номерами", type: text }
+
+      - name: prices
+        label: "Ціни та умови"
+        type: object
+        fields:
+          - name: rows
+            label: "Ціни за добу (4 рядки: 1, 2, 3 номери, уся садиба) — калькулятор рахує за ними"
+            type: object
+            list: { min: 4, max: 4 }
+            fields:
+              - { name: label, label: "Назва", type: string }
+              - { name: guests, label: "Гостей", type: string }
+              - { name: weekday, label: "Будні Пн–Чт, грн", type: number }
+              - { name: weekend, label: "Вихідні Пт–Нд, грн", type: number }
+          - { name: sauna, label: "Сауна за 2 год, грн", type: number }
+          - { name: chan, label: "Чан за 2 год, грн", type: number }
+          - { name: extra_bed, label: "Додаткове місце за ніч, грн", type: number }
+          - { name: note, label: "Примітка під таблицею", type: text }
+          - { name: included, label: "Входить у вартість", type: string, list: true }
+          - name: extras
+            label: "За додаткову плату"
+            type: object
+            list: true
+            fields:
+              - { name: name, label: "Послуга", type: string }
+              - { name: price, label: "Ціна", type: string }
+              - { name: note, label: "Примітка", type: string }
+          - { name: conditions, label: "Умови проживання", type: string, list: true }
+
+      - name: around
+        label: "Що поруч"
+        type: object
+        fields:
+          - { name: intro, label: "Вступ", type: text }
+          - name: places
+            label: "Місця"
+            type: object
+            list: true
+            fields:
+              - { name: name, label: "Назва", type: string }
+              - { name: text, label: "Опис", type: text }
+              - { name: value, label: "Справа (висота / відстань)", type: string }
+          - { name: activities, label: "Активний відпочинок (кнопки)", type: string, list: true }
+
+      - name: hosts
+        label: "Господарі"
+        type: object
+        fields:
+          - { name: title, label: "Заголовок", type: string }
+          - { name: paragraphs, label: "Абзаци", type: text, list: true }
+          - { name: signature, label: "Підпис", type: string }
+          - { name: photo, label: "Фото", type: image }
+
+      - name: faq
+        label: "Часті питання"
+        type: object
+        list: true
+        fields:
+          - { name: question, label: "Питання", type: string }
+          - { name: answer, label: "Відповідь", type: text }

@@ -489,15 +489,15 @@ section[id],footer[id]{scroll-margin-top:72px}
 <main id="top">
 <!-- HERO -->
 <section class="hero" aria-label="Intermezzo">
-  <div class="hero-media" id="heroMedia"><img src="img/svitanok.webp" data-winter="svitanok" alt="Світанок над долиною Дземброні, туман між горами" fetchpriority="high"></div>
+  <div class="hero-media" id="heroMedia"><img id="heroImg" src="img/svitanok.webp" data-winter="svitanok" alt="Світанок над долиною Дземброні, туман між горами" fetchpriority="high"></div>
   <div class="hero-copy wrap">
     <h1 aria-label="Intermezzo"><span>Inter</span><span>mezzo</span></h1>
-    <p class="subtitle">Трохи раю</p>
-    <p class="tagline">Там, де гори починаються за порогом, а час нарешті сповільнюється.</p>
+    <p class="subtitle" id="heroSubtitle">Трохи раю</p>
+    <p class="tagline" id="heroTagline">Там, де гори починаються за порогом, а час нарешті сповільнюється.</p>
     <div class="hero-row">
       <div>
-        <p class="hero-sub">Приватний котедж зі зрубу для 8 гостей у Дземброні. Басейн 5×10 м з підігрівом і підсвіткою, сауна на дровах, чан і тиша Чорногори.</p>
-        <p class="hero-price"><span class="hp"><b>від 4 000 грн</b> за номер</span><span class="hp"><b>від 10 000 грн</b> за весь будинок</span><span class="hp-note">≈ 1 250 грн з людини за ніч, якщо вас 8</span></p>
+        <p class="hero-sub" id="heroDesc">Приватний котедж зі зрубу для 8 гостей у Дземброні. Басейн 5×10 м з підігрівом і підсвіткою, сауна на дровах, чан і тиша Чорногори.</p>
+        <p class="hero-price" id="heroPrice"><span class="hp"><b>від 4 000 грн</b> за номер</span><span class="hp"><b>від 10 000 грн</b> за весь будинок</span><span class="hp-note">≈ 1 250 грн з людини за ніч, якщо вас 8</span></p>
         <div class="hero-cta">
           <a href="#price" class="btn">Порахувати ціну</a>
           <button type="button" class="btn ghost" data-open="contact">Написати господарям</button>
@@ -516,15 +516,15 @@ section[id],footer[id]{scroll-margin-top:72px}
 <section class="intro wrap">
   <div class="intro-grid">
     <div class="reveal">
-      <h2 class="pause-h">Дозвольте собі паузу</h2>
-      <div class="pause">
+      <h2 class="pause-h" id="introTitle">Дозвольте собі паузу</h2>
+      <div class="pause" id="introText">
         <p>Іноді так хочеться хоча б на кілька днів відкласти всі справи, забути про поспіх, відключитися від щоденної метушні й просто побути тут і зараз.</p>
         <p>Відчути тишу гір, вдихнути свіже повітря, побачити, як сходить сонце над Чорногорою, випити ранкову каву без поспіху.</p>
         <p>Садиба «Intermezzo. Трохи раю» задумана як приватний простір для відпочинку в Дземброні, де можна змінити звичний ритм життя, побути з близькими, насолодитися природою або просто побути наодинці із собою.</p>
         <p>Тут не потрібно нічого встигати. Можна гуляти горами, плавати в басейні, відпочивати в сауні чи чані, збиратися вечорами біля каміна або просто насолоджуватися моментом.</p>
         <p class="pause-end">Нехай ця пауза стане часом для себе. Щоб відновитися, відчути повноту життя і з новими силами повернутися до нього.</p>
       </div>
-      <p class="small muted" style="margin-top:26px">Дземброня, присілок Горби · приблизно 15 км від основної траси · поруч ліс і річка Дземброня</p>
+      <p class="small muted" id="introLoc" style="margin-top:26px">Дземброня, присілок Горби · приблизно 15 км від основної траси · поруч ліс і річка Дземброня</p>
     </div>
     <ul class="perks reveal">
       <li><b>Автономне електропостачання</b><span>Сонячні панелі й резервне живлення</span></li>
@@ -578,12 +578,14 @@ section[id],footer[id]{scroll-margin-top:72px}
 <section class="winter" id="winter">
   <div class="wrap winter-grid">
     <div class="winter-text reveal">
-      <h2>Зима тут інша</h2>
+      <h2 id="winterTitle">Зима тут інша</h2>
+      <div id="winterText">
       <p class="lead" style="margin-top:22px">Дземброню засипає снігом, ялинки стоять білі, а в будинку пахне деревом і каміном. Басейн узимку не обігрівається, зате працюють сауна на дровах і гарячий чан.</p>
       <p class="lead" style="margin-top:16px">Після сауни чи чану можна пірнути в басейн або в ємність з холодною водою, струсити на себе сніг з ялинок чи просто впасти в замет — а потім знову в тепло.</p>
+      </div>
       <a href="#price" class="btn" style="margin-top:28px">Порахувати зимовий відпочинок</a>
     </div>
-    <div class="winter-photos">
+    <div class="winter-photos" id="winterPhotos">
       <img class="w-a reveal" src="img/zyma-budynok.webp" alt="Будинок Intermezzo взимку під снігом" loading="lazy" decoding="async">
       <img class="w-b reveal" src="img/zyma-snig.webp" alt="Гості граються зі снігом увечері біля будинку" loading="lazy" decoding="async">
       <img class="w-c reveal" src="img/zyma-snizhynka.webp" alt="Пряник-сніжинка на ялинці у вітальні" loading="lazy" decoding="async">
@@ -633,7 +635,7 @@ section[id],footer[id]{scroll-margin-top:72px}
       <article class="room"><div class="gal"><div class="shots"><img src="img/d-2.webp" alt="Люкс на другому поверсі" loading="lazy" decoding="async"><img src="img/d-1.webp" alt="Диван і крісла" loading="lazy" decoding="async"><img src="img/d-3.webp" alt="Вихід на балкон" loading="lazy" decoding="async"><img src="img/d-4.webp" alt="Санвузол" loading="lazy" decoding="async"></div></div>
         <div class="tx"><h3>Люкс</h3><span class="cap">2 гостей + розкладний диван · власний балкон</span><ul><li>Двоспальне ліжко і розкладний диван</li><li>Шафа, стіл зі стільцями, Smart TV</li><li>Власна ванна кімната з душовою кабіною</li></ul></div></article>
     </div></div>
-    <p class="muted small" style="margin-top:28px">У кожній ванній кімнаті: душова кабіна, умивальник, туалет, фен, рушники й засоби гігієни. <a href="https://maps.app.goo.gl/7FRZ2gowz24cJ1EM6" target="_blank" rel="noopener" style="color:var(--honey)">3D-тур садибою в Google Maps</a></p>
+    <p class="muted small" id="roomsNote" style="margin-top:28px">У кожній ванній кімнаті: душова кабіна, умивальник, туалет, фен, рушники й засоби гігієни. <a href="https://maps.app.goo.gl/7FRZ2gowz24cJ1EM6" target="_blank" rel="noopener" style="color:var(--honey)">3D-тур садибою в Google Maps</a></p>
   </div>
 </section>
 
@@ -727,18 +729,18 @@ section[id],footer[id]{scroll-margin-top:72px}
         <h3>Ціни за добу</h3>
         <table class="ptable">
           <thead><tr><th>Проживання</th><th>Будні<br><small>Пн–Чт</small></th><th>Вихідні<br><small>Пт–Нд</small></th></tr></thead>
-          <tbody>
+          <tbody id="priceRows">
             <tr><td>1 номер <small>2 особи</small></td><td>4 000</td><td>5 000</td></tr>
             <tr><td>2 номери <small>4 особи</small></td><td>7 000</td><td>8 000</td></tr>
             <tr><td>3 номери <small>6 осіб</small></td><td>9 000</td><td>10 500</td></tr>
             <tr class="hl"><td>Уся садиба <small>8 осіб</small></td><td>10 000</td><td>12 000</td></tr>
           </tbody>
         </table>
-        <p class="small muted" style="margin-top:12px">Ціни в гривнях. Мінімальний термін — 2 доби. Новорічні та святкові дні — за домовленістю.</p>
+        <p class="small muted" id="priceNote" style="margin-top:12px">Ціни в гривнях. Мінімальний термін — 2 доби. Новорічні та святкові дні — за домовленістю.</p>
       </div>
       <div class="reveal">
         <h3>Входить у вартість</h3>
-        <ul class="ticks">
+        <ul class="ticks" id="inclList">
           <li>Басейн (взимку не обігрівається)</li>
           <li>Wi‑Fi і Smart TV у кожному номері</li>
           <li>Безкоштовний паркінг</li>
@@ -750,7 +752,7 @@ section[id],footer[id]{scroll-margin-top:72px}
       </div>
       <div class="reveal">
         <h3>За додаткову плату</h3>
-        <dl class="extra-list">
+        <dl class="extra-list" id="extrasList">
           <dt>Сауна на дровах</dt><dd>2 000 грн / 2 год<small>рушники, халати, віник</small></dd>
           <dt>Чан на 6 осіб</dt><dd>2 500 грн / 2 год<small>рушники, халати</small></dd>
           <dt>Додаткові дрова</dt><dd>за запитом</dd>
@@ -759,7 +761,7 @@ section[id],footer[id]{scroll-margin-top:72px}
       </div>
       <div class="reveal">
         <h3>Умови</h3>
-        <ul class="ticks">
+        <ul class="ticks" id="condList">
           <li>Заїзд після 14:00, виїзд до 12:00</li>
           <li>Діти до 7 років — безкоштовно без додаткового місця</li>
           <li>Додаткове місце — 700 грн, за попередньою домовленістю</li>
@@ -776,8 +778,8 @@ section[id],footer[id]{scroll-margin-top:72px}
 <section class="around" id="around">
   <div class="wrap">
     <h2 class="reveal">Що поруч</h2>
-    <p class="lead reveal" style="margin-top:20px">Із Дземброні починаються маршрути до найвідоміших вершин Чорногори. Садиба — зручна база і для довгих походів, і для спокійного відпочинку.</p>
-    <div class="peaks">
+    <p class="lead reveal" id="aroundIntro" style="margin-top:20px">Із Дземброні починаються маршрути до найвідоміших вершин Чорногори. Садиба — зручна база і для довгих походів, і для спокійного відпочинку.</p>
+    <div class="peaks" id="peaksList">
       <div class="peak reveal"><h3>Піп Іван Чорногірський</h3><p>Вершина з руїнами обсерваторії «Білий слон»</p><b>2028 м</b></div>
       <div class="peak reveal"><h3>Смотрич</h3><p>Скелястий гребінь з краєвидом на Чорногору</p><b>1898 м</b></div>
       <div class="peak reveal"><h3>Вухатий Камінь</h3><p>Скелі на шляху до Попа Івана, звідти видно всю долину</p><b>1864 м</b></div>
@@ -786,7 +788,7 @@ section[id],footer[id]{scroll-margin-top:72px}
     </div>
     <div class="active reveal">
       <h3>Активний відпочинок</h3>
-      <div class="chips" style="flex-wrap:wrap;margin-top:14px">
+      <div class="chips" id="actList" style="flex-wrap:wrap;margin-top:14px">
         <span class="chip static">Піші походи</span><span class="chip static">Гриби й ягоди</span><span class="chip static">Кінні прогулянки</span><span class="chip static">Рафтинг</span><span class="chip static">Риболовля</span><span class="chip static">Витяг в Ільцях — 14 км</span><span class="chip static">Буковель — 80 км</span>
       </div>
     </div>
@@ -796,16 +798,16 @@ section[id],footer[id]{scroll-margin-top:72px}
 <!-- HOSTS -->
 <section class="hosts" id="hosts">
   <div class="wrap hosts-grid">
-    <div class="hosts-photo reveal"><img src="img/zyma-budynok.webp" alt="Будинок Intermezzo взимку" loading="lazy" decoding="async"></div>
+    <div class="hosts-photo reveal"><img id="hostsImg" src="img/zyma-budynok.webp" alt="Будинок Intermezzo взимку" loading="lazy" decoding="async"></div>
     <div class="reveal">
-      <h2>Усе почалося з мрії</h2>
-      <div class="pause" style="margin-top:24px">
+      <h2 id="hostsTitle">Усе почалося з мрії</h2>
+      <div class="pause" id="hostsText" style="margin-top:24px">
         <p>Майже десять років тому ми вперше потрапили в Дземброню. І відтоді залишили тут частинку свого серця.</p>
         <p>Ми залюбилися в ці краєвиди, у тишу, яка насправді сповнена звуків: шуму вітру, лісу й річки, щебетання птахів. У особливий ритм цього місця, де нікуди не потрібно поспішати, а день можна прожити так, як хочеться саме тобі.</p>
         <p>Ми поверталися сюди знову і знову, щоразу відкриваючи для себе щось нове. У різні пори року Дземброня пахне по-різному, має свої барви, звуки й настрій.</p>
         <p>Навіть у найнапруженіші робочі будні думками я часто поверталася сюди: уявляла гори, слухала подумки шум дощу, згадувала це повітря. А коли ми знову їхали до Дземброні, я завжди відчиняла вікно автомобіля, щоб вдихнути його на повні груди.</p>
       </div>
-      <p class="hosts-sign">Олександр та Іванна, господарі Intermezzo</p>
+      <p class="hosts-sign" id="hostsSign">Олександр та Іванна, господарі Intermezzo</p>
       <button type="button" class="btn ghost" data-open="contact" style="margin-top:24px">Написати господарям</button>
     </div>
   </div>
@@ -846,7 +848,7 @@ section[id],footer[id]{scroll-margin-top:72px}
 <section class="faq" id="faq">
   <div class="wrap">
     <h2 class="reveal">Часті питання</h2>
-    <div class="faq-list">
+    <div class="faq-list" id="faqList">
       <details><summary>Чи працює басейн узимку?</summary><p>Басейн літній, з підігрівом і підсвіткою. Взимку він не обігрівається, зате працюють сауна на дровах і чан.</p></details>
       <details><summary>Можна з домашніми тваринами?</summary><p>Так, за попереднім запитом. Може стягуватися додаткова плата — уточніть, коли бронюєте.</p></details>
       <details><summary>Що з харчуванням?</summary><p>Кухня повністю обладнана, можна готувати самим. Біля альтанки є мангал, переносний мангал і сковорода-диск. Найближчий магазин — за 1 км.</p></details>
@@ -863,7 +865,7 @@ section[id],footer[id]{scroll-margin-top:72px}
   <div class="foot-bg"><img src="img/basejn-nich-2.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <h2 class="reveal">Час сповільнитися. Оберіть дати</h2>
-    <a class="tel" href="tel:+380508144498">+38 050 814 44 98</a>
+    <a class="tel" id="footTel" href="tel:+380508144498">+38 050 814 44 98</a>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn" href="tel:+380508144498">Подзвонити</a>
       <button type="button" class="btn ghost" data-open="contact">Написати в месенджер</button>
@@ -928,26 +930,67 @@ section[id],footer[id]{scroll-margin-top:72px}
 </div>
 
 <script>
+
+const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const num = n => Number(n).toLocaleString('uk-UA').replace(/[\s,]/g, ' ');
+function applyContent(C) {
+  const $ = s => document.querySelector(s);
+  const set = (sel, html) => { const e = $(sel); if (e) e.innerHTML = html; };
+  const paras = arr => (arr || []).map(p => `<p>${esc(p)}</p>`).join('');
+  const lis = arr => (arr || []).map(p => `<li>${esc(p)}</li>`).join('');
+  const k = C.contacts, h = C.hero, pr = C.prices.rows;
+  if (h.image) $('#heroImg').src = h.image;
+  set('#heroSubtitle', esc(h.subtitle)); set('#heroTagline', esc(h.tagline)); set('#heroDesc', esc(h.description));
+  set('#heroPrice', `<span class="hp"><b>від ${num(pr[0].weekday)} грн</b> за номер</span><span class="hp"><b>від ${num(pr[3].weekday)} грн</b> за весь будинок</span><span class="hp-note">≈ ${num(Math.round(pr[3].weekday / 8 / 10) * 10)} грн з людини за ніч, якщо вас 8</span>`);
+  set('#introTitle', esc(C.intro.title));
+  set('#introText', paras(C.intro.paragraphs) + (C.intro.ending ? `<p class="pause-end">${esc(C.intro.ending)}</p>` : ''));
+  set('#introLoc', esc(C.intro.location));
+  set('#winterTitle', esc(C.winter.title));
+  set('#winterText', (C.winter.paragraphs || []).map((p, i) => `<p class="lead" style="margin-top:${i ? 16 : 22}px">${esc(p)}</p>`).join(''));
+  document.querySelectorAll('#winterPhotos img').forEach((im, i) => { const p = (C.winter.photos || [])[i]; if (p) im.src = p; else im.remove(); });
+  // rooms
+  ['0', '1', '2'].forEach(f => {
+    const box = document.querySelector(`.floor-panel[data-panel="${f}"] .rooms`); if (!box) return;
+    const rs = C.rooms.filter(r => String(r.floor) === f);
+    document.querySelector(`.floors [data-floor="${f}"]`).hidden = !rs.length;
+    box.innerHTML = rs.map(r => `<article class="room"><div class="gal"><div class="shots">${(r.photos || []).map(p => `<img src="${esc(p)}" alt="${esc(r.title)}" loading="lazy" decoding="async">`).join('')}</div></div>
+      <div class="tx"><h3>${esc(r.title)}</h3><span class="cap">${esc(r.capacity)}</span><ul>${lis(r.features)}</ul></div></article>`).join('');
+  });
+  set('#roomsNote', `${esc(C.rooms_note)} <a href="${esc(k.tour_3d_url)}" target="_blank" rel="noopener" style="color:var(--honey)">3D-тур садибою в Google Maps</a>`);
+  // prices
+  set('#priceRows', pr.map((r, i) => `<tr${i === pr.length - 1 ? ' class="hl"' : ''}><td>${esc(r.label)} <small>${esc(r.guests)}</small></td><td>${num(r.weekday)}</td><td>${num(r.weekend)}</td></tr>`).join(''));
+  set('#priceNote', esc(C.prices.note));
+  set('#inclList', lis(C.prices.included));
+  set('#extrasList', (C.prices.extras || []).map(x => `<dt>${esc(x.name)}</dt><dd>${esc(x.price)}${x.note ? `<small>${esc(x.note)}</small>` : ''}</dd>`).join(''));
+  set('#condList', lis(C.prices.conditions));
+  const sm = (key, txt) => { const b = document.querySelector(`[data-x="${key}"]`); if (b) b.closest('.step').querySelector('small').textContent = txt; };
+  sm('sauna', `${num(C.prices.sauna)} грн за 2 години`); sm('chan', `${num(C.prices.chan)} грн за 2 години`);
+  // around
+  set('#aroundIntro', esc(C.around.intro));
+  set('#peaksList', (C.around.places || []).map(p => `<div class="peak reveal"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p><b>${esc(p.value)}</b></div>`).join(''));
+  set('#actList', (C.around.activities || []).map(a => `<span class="chip static">${esc(a)}</span>`).join(''));
+  // hosts
+  set('#hostsTitle', esc(C.hosts.title)); set('#hostsText', paras(C.hosts.paragraphs)); set('#hostsSign', esc(C.hosts.signature));
+  if (C.hosts.photo) $('#hostsImg').src = C.hosts.photo;
+  // faq
+  set('#faqList', (C.faq || []).map(f => `<details><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`).join(''));
+  // phone everywhere
+  document.querySelectorAll('a[href^="tel:"]').forEach(a => a.href = 'tel:' + k.phone);
+  const ft = $('#footTel'); if (ft) ft.textContent = k.phone_display;
+}
+
+fetch('content/site.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(C => { applyContent(C); main(C); }).catch(e => { console.error('content/site.json не завантажився', e); });
+
+function main(C) {
 /* =====================================================
    НАЛАШТУВАННЯ — заповнити, коли дасть власник
    ===================================================== */
 const CONFIG = {
-  phone: '+380508144498',
-  telegram: '',            // нік без @, напр. 'intermezzo_dzembronia' — порожньо = кнопку сховано
-  whatsapp: '380508144498',// номер WhatsApp без +, порожньо = сховано (перевірити, чи є WhatsApp)
-  viber: '+380508144498',
-  heroVideo: '',           // 'video/hero.mp4' — AI-відео на першому екрані
-  urgency: '',             // напр. 'Новий рік: залишилось 2 вільні номери' — порожньо = сховано
-  borderFormUrl: 'https://www.karpaty.info/ua/uk/if/vh/dzembronya/houses/intermezzo/',       // посилання на зразок заяви для прикордонної зони
-  googleReviewsUrl: 'https://maps.google.com/?cid=14927702020516053199',
-  rating: {score: '5,0', count: 18},
-  reviews: [
-    {text: 'Неймовірний казковий відпочинок! Мальовничі краєвиди та атмосфера спокою і гармонії. Сауна, басейн, чани! Дякуємо за гостинність, затишок і незабутні враження. Обов\'язково хочеться повернутися знову!', name: 'Тетяна Ц.', when: 'осінь 2026'},
-    {text: 'Чарівне місце серед Карпат — це справді клаптик раю. Розкішні краєвиди, дзюрчання гірської річки поруч, спів пташок навіюють спокій, рівновагу і позитив.', name: 'Леся Р.', when: 'осінь 2026'},
-    {text: 'Відпочивали з сім\'єю цієї осені. Комфортний та затишний будиночок, все зроблено зі смаком. Є все необхідне для відпочинку.', name: 'Оленка М.', when: 'осінь 2026'},
-    {text: 'Умови проживання неймовірні. Справжній чавунний чан. Рекомендую.', name: 'Ігор М.', when: 'осінь 2026'},
-  ],
-  winterImages: {},        // {'svitanok':'img/w-svitanok.webp', 'basejn-ranok':'img/w-chan.webp', ...}
+  phone: C.contacts.phone, telegram: C.contacts.telegram, whatsapp: C.contacts.whatsapp, viber: C.contacts.viber,
+  heroVideo: C.hero.video || '', urgency: C.banner || '', borderFormUrl: C.contacts.border_form_url,
+  googleReviewsUrl: C.contacts.google_reviews_url,
+  rating: C.reviews.rating ? {score: C.reviews.rating, count: C.reviews.count} : null,
+  reviews: C.reviews.items || [], winterImages: {},
 };
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -964,17 +1007,12 @@ if (CONFIG.heroVideo && !(navigator.connection && navigator.connection.saveData)
 }
 
 /* ---------- day data ---------- */
-const DAY = [
-  { t: '06:40', h: 'Світанок над долиною', p: 'Ранки в Дземброні особливі. Зустріньте свій з чашкою кави чи запашного чаю на терасі: ще мить тому була темрява — і раптом стаєте свідком народження нового дня.', img: 'svitanok', sky: 'linear-gradient(180deg,#2a2a33 0%,#5a4a48 60%,#1a2622 100%)' },
-  { t: '13:00', h: 'Басейн під горами', p: 'Басейн 5×10 м з підігрівом і підсвіткою. Вдень — сонце й краєвиди навкруги, ввечері — підсвітка й зоряне небо.', img: 'terasa-basejn', sky: 'linear-gradient(180deg,#1d3a3b 0%,#1a3029 100%)' },
-  { t: '16:00', h: 'Альтанка й вогонь', p: 'Дерев\'яна альтанка з мангалом, є ще переносний мангал і сковорода-диск. В\'язка дров уже в ціні — лишається приготувати вечерю на вогні.', img: 'mangal', sky: 'linear-gradient(180deg,#2b2416 0%,#1a1d14 100%)' },
-  { t: '18:00', h: 'Сауна і чан', p: 'Сауна на дровах на шістьох з кімнатою відпочинку. Окремо — великий чавунний чан просто неба і ємність з холодною водою, щоб пірнути після пари.', img: 'sauna', sky: 'linear-gradient(180deg,#3a2414 0%,#1d1a12 100%)' },
-  { t: '21:00', h: 'Вечір біля каміна', p: 'Затишна лаунж-зона з каміном і великим столом на всю компанію. Кухня поруч — готуйте самі й нікуди не поспішайте.', img: 'vitalnia', sky: 'linear-gradient(180deg,#24180d 0%,#0f1c18 100%)' },
-];
+const SKIES = ['linear-gradient(180deg,#2a2a33 0%,#5a4a48 60%,#1a2622 100%)','linear-gradient(180deg,#1d3a3b 0%,#1a3029 100%)','linear-gradient(180deg,#2b2416 0%,#1a1d14 100%)','linear-gradient(180deg,#3a2414 0%,#1d1a12 100%)','linear-gradient(180deg,#24180d 0%,#0f1c18 100%)'];
+const DAY = C.day.map((d, i) => ({ t: d.time, h: esc(d.title), p: esc(d.text), img: d.image, sky: SKIES[i % SKIES.length] }));
 $('#dayText').innerHTML = DAY.map((d, i) => `<div class="day-step${i ? '' : ' on'}"><span class="day-time">${d.t}</span><h3>${d.h}</h3><p>${d.p}</p></div>`).join('');
-$('#dayFrames').innerHTML = DAY.map((d, i) => `<img class="${i ? '' : 'on'}" src="img/${d.img}.webp" data-winter="${d.img}" alt="${d.h}" loading="lazy" decoding="async">`).join('');
+$('#dayFrames').innerHTML = DAY.map((d, i) => `<img class="${i ? '' : 'on'}" src="${d.img}" alt="${d.h}" loading="lazy" decoding="async">`).join('');
 $('#dayProg').innerHTML = DAY.map(() => '<i><b></b></i>').join('');
-$('#dmTrack').innerHTML = DAY.map(d => `<article class="dm-card"><img src="img/${d.img}.webp" data-winter="${d.img}" alt="${d.h}" loading="lazy" decoding="async"><div class="tx"><span class="day-time">${d.t}</span><h3>${d.h}</h3><p>${d.p}</p></div></article>`).join('');
+$('#dmTrack').innerHTML = DAY.map(d => `<article class="dm-card"><img src="${d.img}" alt="${d.h}" loading="lazy" decoding="async"><div class="tx"><span class="day-time">${d.t}</span><h3>${d.h}</h3><p>${d.p}</p></div></article>`).join('');
 $('#dmDots').innerHTML = DAY.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
 
 /* ---------- smooth scroll + reveals ---------- */
@@ -1049,17 +1087,8 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.g
 
 /* ---------- territory ---------- */
 (() => {
-  const P = {
-    pool:   { n: 'Басейн', t: 'Басейн з підігрівом', d: 'Відкритий басейн 5×10 м з підігрівом і підсвіткою. Увечері вода світиться, а над головою — зорі. Взимку не обігрівається.', img: 'basejn-nich-2', tag: 'Входить у вартість', x: 40, y: 68 },
-    cold:   { n: 'Холодна купіль', t: 'Ємність з холодною водою', d: 'Для занурення після чану чи сауни. Взимку гості ще й струшують на себе сніг з ялинок.', img: 'basejn-nich', tag: 'Входить у вартість', x: 7, y: 70 },
-    chan:   { n: 'Чан', t: 'Гуцульський чан', d: 'Великий чавунний чан на 6 осіб просто неба, з видом на гори. Рушники й халати надаються.', img: 'chan', tag: '2500 грн за 2 години', paid: 1, x: 73, y: 64 },
-    swing:  { n: 'Гойдалка', t: 'Гойдалка з видом', d: 'Місце для ранкової кави: перед вами вся долина і хребти Чорногори.', img: 'gojdalka', tag: 'Входить у вартість' },
-    gazebo: { n: 'Альтанка', t: 'Альтанка з мангалом', d: 'Дерев\'яна альтанка серед ялин, мангал, переносний мангал і сковорода-диск. В\'язка дров уже в ціні.', img: 'altanka', tag: 'Входить у вартість', x: 91, y: 58 },
-    hills:  { n: 'Гори', t: 'Вид на Чорногору', d: 'Стежки на Піп Іван, Смотрич, Вухатий Камінь і Менчул починаються зовсім поруч.', img: 'terasa-svitanok', tag: 'Поруч', x: 41, y: 27 },
-    terrace:{ n: 'Тераса', t: 'Простора тераса', d: 'На рівні вітальні й кухні: шезлонги, стіл і вид на басейн та гори.', img: 'terasa', tag: 'Входить у вартість' },
-    house:  { n: 'Будинок', t: 'Будинок', d: 'Двоповерховий зруб на 4 номери і 8 місць. Вітальня з каміном, кухня, тераса, у цоколі — сауна.', img: 'fasad-basejn-2', tag: 'Входить у вартість' },
-    sauna:  { n: 'Сауна', t: 'Сауна на дровах', d: 'Фінська сауна на 6 осіб у цоколі будинку, з кімнатою відпочинку. Рушники, халати й віник надаються.', img: 'sauna', tag: '2000 грн за 2 години', paid: 1 },
-  };
+  const P = {};
+  C.territory.forEach((t, i) => { P['p' + i] = { n: esc(t.button), t: t.title, d: t.text, img: t.image, tag: t.price_note, paid: t.paid, x: t.on_photo ? t.x : null, y: t.y }; });
   const map = $('#photomap'), chips = $('#terChips');
   Object.entries(P).forEach(([k, v]) => {
     chips.insertAdjacentHTML('beforeend', `<button type="button" class="chip" data-k="${k}" aria-pressed="false">${v.n}</button>`);
@@ -1071,14 +1100,14 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.g
     $$('[data-k]').forEach(s => s.setAttribute('aria-pressed', s.dataset.k === k));
     img.style.opacity = 0;
     setTimeout(() => {
-      img.src = `img/${v.img}.webp`; img.alt = v.t; ti.textContent = v.t; tx.textContent = v.d; tag.textContent = v.tag;
+      img.src = v.img; img.alt = v.t; ti.textContent = v.t; tx.textContent = v.d; tag.textContent = v.tag;
       tag.classList.toggle('paid', !!v.paid);
       const done = () => img.style.opacity = 1; img.complete ? done() : img.onload = done;
     }, reduce ? 0 : 180);
     if (scroll && isMobile()) { const c = $(`.chip[data-k="${k}"]`); c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
   };
   $$('[data-k]').forEach(s => s.addEventListener('click', () => show(s.dataset.k, true)));
-  show('pool');
+  show(Object.keys(P)[0]);
 })();
 
 /* ---------- reviews ---------- */
@@ -1130,8 +1159,9 @@ function initGals(root = document) {
 initGals();
 
 /* ---------- calculator ---------- */
-const RATES = { 1: [4000, 5000], 2: [7000, 8000], 3: [9000, 10500], 4: [10000, 12000] };
-const EX = { sauna: 2000, chan: 2500, bed: 700 };
+const PR = C.prices.rows;
+const RATES = { 1: [PR[0].weekday, PR[0].weekend], 2: [PR[1].weekday, PR[1].weekend], 3: [PR[2].weekday, PR[2].weekend], 4: [PR[3].weekday, PR[3].weekend] };
+const EX = { sauna: C.prices.sauna, chan: C.prices.chan, bed: C.prices.extra_bed };
 const MONTHS = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const MONTHS_N = ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
 const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -1226,7 +1256,7 @@ function render() {
 
   const tip = $('#rTip');
   tip.hidden = st.rooms === 4 || hol;
-  tip.textContent = 'Компанією 7–8 осіб весь будинок виходить найвигідніше — від 1 250 грн з людини за ніч у будні.';
+  tip.textContent = `Компанією 7–8 осіб весь будинок виходить найвигідніше — від ${fmt(Math.round(PR[3].weekday / 8 / 10) * 10)} з людини за ніч у будні.`;
 
   $$('.seg button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === st.rooms));
   $('#autoNote').innerHTML = st.manual ? `Номери обрано вручну. <button type="button">Підібрати автоматично</button>` : `Підібрали ${st.rooms === 4 ? 'весь будинок' : st.rooms + ' ' + (st.rooms === 1 ? 'номер' : 'номери')} для ${st.adults} ${st.adults === 1 ? 'дорослого' : 'дорослих'}. Можна змінити.`;
@@ -1253,7 +1283,7 @@ const channels = () => [
   CONFIG.telegram && { k: 'tg', n: 'Telegram', s: 'Повідомлення вже написане', href: `https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(lastMsg)}` },
   CONFIG.whatsapp && { k: 'wa', n: 'WhatsApp', s: 'Повідомлення вже написане', href: `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lastMsg)}` },
   CONFIG.viber && { k: 'vb', n: 'Viber', s: 'Текст скопіюється — вставте в чат', href: `viber://chat?number=${encodeURIComponent(CONFIG.viber)}`, copy: true },
-  { k: 'tel', n: 'Подзвонити', s: '+38 050 814 44 98', href: `tel:${CONFIG.phone}` },
+  { k: 'tel', n: 'Подзвонити', s: C.contacts.phone_display, href: `tel:${CONFIG.phone}` },
 ].filter(Boolean);
 const copyMsg = async el => { try { await navigator.clipboard.writeText(lastMsg); el.textContent = 'Текст запиту скопійовано — вставте його в чат Viber.'; } catch { el.textContent = lastMsg; } };
 function drawSend() {
@@ -1299,6 +1329,8 @@ if (CONFIG.borderFormUrl) { const f = $('#formLink'); f.href = CONFIG.borderForm
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 })();
 render(); drawSend();
+
+}
 </script>
 </body>
 </html>
