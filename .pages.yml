@@ -163,7 +163,8 @@ content:
           - { name: title, label: "Заголовок", type: string }
           - { name: paragraphs, label: "Абзаци", type: text, list: true }
           - { name: signature, label: "Підпис", type: string }
-          - { name: photo, label: "Фото", type: image }
+          - { name: photo, label: "Фото господарів", type: image }
+          - { name: photo2, label: "Друге фото (будинок)", type: image }
 
       - name: faq
         label: "Часті питання"
